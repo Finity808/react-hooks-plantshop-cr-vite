@@ -1,137 +1,201 @@
+/* ---------- ROOT COLOR PALETTE ---------- */
 :root {
-  --green: rgb(39, 189, 39);
+  --green-dark: #0f3d2e;       /* deep hunter green */
+  --green-leaf: #2e6b4e;       /* plant leaf green */
+  --brown-wood: #8b5e3c;       /* wood medium */
+  --brown-dark: #5a3921;       /* darker wood */
+  --stone-gray: #d3d3d3;       /* light gray */
+  --stone-deep: #888888;       /* deep gray */
+  --accent-blue: #7fb3ff;      /* tiny accent */
+  --accent-yellow: #f4d35e;    /* tiny accent */
+  --white: #ffffff;
 }
 
-* {
+/* ---------- GLOBAL RESET ---------- */
+body {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
+  background: var(--stone-gray);
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  color: var(--green-dark);
+  -webkit-font-smoothing: antialiased;
 }
 
-body {
-  font-family: "Playfair Display", serif;
-}
-
-h2 {
-  margin-bottom: 1rem;
-}
-
-button {
-  padding: 0.25rem 1rem;
-  font-family: inherit;
-  border: none;
-  cursor: pointer;
-}
-
-button.primary {
-  background-color: var(--green);
-  color: white;
-}
-
-.app {
-  margin: 0 auto;
-  max-width: 1200px;
-}
-
-header h1 {
-  font-size: 2.5em;
-  font-weight: 900;
-  text-align: center;
-  padding: 0.5rem 0;
-}
-
-.logo {
-  font-size: 1.25em;
-  padding-left: 0.5rem;
-  color: transparent;
-  text-shadow: 0 0 0 var(--green);
-}
-
-main {
-  padding: 0 1rem;
-}
-
-.new-plant-form {
-  padding: 2rem 1rem;
-  margin: 2rem 0;
-  background-color: rgba(181, 250, 181, 0.5);
-}
-
-.new-plant-form form {
+/* ---------- NAVBAR ---------- */
+nav {
+  width: 100%;
+  background: var(--green-dark);
+  padding: 18px 40px;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+nav h1 {
+  font-size: 26px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  color: var(--accent-yellow);
+}
+
+/* ---------- NAV TABS ---------- */
+nav .tabs {
+  display: flex;
+  gap: 24px;
+}
+
+nav .tabs button {
+  background: transparent;
+  color: var(--white);
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 10px 4px;
+  position: relative;
+}
+
+nav .tabs button:hover {
+  color: var(--accent-blue);
+}
+
+nav .tabs button::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 0px;
+  height: 2px;
+  background: var(--accent-blue);
+  transition: all 0.3s ease;
+}
+
+nav .tabs button:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* ---------- LAYOUT ---------- */
+.app {
+  padding: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ---------- FORM ---------- */
+.new-plant-form {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  border-left: 8px solid var(--green-leaf);
 }
 
 .new-plant-form input {
-  margin-right: 2rem;
-  flex: 1;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 14px;
+  border: 1px solid var(--stone-deep);
+  border-radius: 10px;
+  font-size: 16px;
 }
 
 .new-plant-form button {
-  width: 150px;
-}
-
-.searchbar {
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-}
-
-label {
-  font-weight: bold;
-  display: block;
-}
-
-input {
-  padding: 0.25rem;
-  border: none;
-  font-family: inherit;
-  font-size: 1.2em;
-  border-bottom: 2px solid gray;
-  transition: all 0.2s;
   width: 100%;
+  background: var(--green-dark);
+  color: var(--white);
+  padding: 12px;
+  font-size: 17px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
 }
 
-input:focus {
-  outline: none;
-  border-bottom: 2px solid var(--green);
+.new-plant-form button:hover {
+  background: var(--green-leaf);
 }
 
+/* ---------- SEARCHBAR ---------- */
+.searchbar input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid var(--green-leaf);
+  margin-bottom: 24px;
+  font-size: 17px;
+  background: var(--white);
+}
+
+/* ---------- CARDS GRID ---------- */
 .cards {
   list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 26px;
+  padding: 0;
 }
 
+/* ---------- CARD ---------- */
 .card {
-  margin: 1rem;
+  background: var(--white);
+  border-radius: 18px;
+  padding-bottom: 16px;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.15),
+    inset 0 0 16px rgba(255, 255, 255, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.22),
+    inset 0 0 20px rgba(255, 255, 255, 0.35);
 }
 
 .card img {
   width: 100%;
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+  height: 200px;
+  object-fit: cover;
 }
 
+.card h4 {
+  margin: 12px;
+  font-size: 20px;
+  color: var(--green-dark);
+}
+
+.card p {
+  margin: 0 12px 16px;
+  font-size: 17px;
+  color: var(--brown-dark);
+}
+
+/* ---------- BUTTON ---------- */
 .card button {
-  margin-top: 0.5rem;
+  margin-left: 12px;
+  padding: 10px 14px;
+  font-size: 15px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: var(--green-leaf);
+  color: var(--white);
+  font-weight: bold;
+  transition: 0.3s ease;
 }
 
-@media (min-width: 768px) {
-  .cards {
-    display: flex;
-    flex-wrap: wrap;
-  }
-
-  .card {
-    width: calc(33% - 2rem);
-  }
+.card button:hover {
+  background: var(--green-dark);
 }
 
-@media (min-width: 1024px) {
-  .card {
-    width: calc(25% - 2rem);
-  }
-}
-
-@media (min-width: 1200px) {
-  .card {
-    width: calc(20% - 2rem);
-  }
+.card button.sold-out {
+  background: var(--brown-wood);
+  color: var(--white);
+  text-decoration: line-through;
 }

@@ -1,15 +1,15 @@
-import React from "react";
-
 function Header() {
   return (
-    <header>
-      <h1>
-        Plantsy
-        <span className="logo" role="img">
-          🌱
-        </span>
-      </h1>
-    </header>
+    <nav>
+      <h1>PLANTSY</h1>
+
+      <div className="tabs">
+        <button>Home</button>
+        <button>New Arrivals</button>
+        <button>Categories</button>
+        <button>Account</button>
+      </div>
+    </nav>
   );
 }
 
